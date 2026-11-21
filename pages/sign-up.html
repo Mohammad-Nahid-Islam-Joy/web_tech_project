@@ -1,12 +1,13 @@
-
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>EduEnroll - Sign Up</title>
-     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
-<body>
 
+<body>
+    <script src="../script.js"></script>
     <h3>EduEnroll - Sign Up</h3>
 
     <center>
@@ -22,52 +23,52 @@
 
             <tr>
                 <td>
-                    <form>
+                    <form id="signupForm" onsubmit="return signUp()">
 
                         <div id="roleBox">
-                        <h3 id="selectRole">Select Role</h3>
-                        <div id="roleOptions">
-                        <label>
-                        <input type="radio" name="role" checked>
-                        Student
-                        </label>
-                        <label>
-                        <input type="radio" name="role">
-                        Teacher
-                        </label>
+                            <h3 id="selectRole">Select Role</h3>
+                            <div id="roleOptions">
+                                <label>
+                                    <input type="radio" name="role" value="student" checked>
+                                    Student
+                                </label>
+                                <label>
+                                    <input type="radio" name="role" value="teacher">
+                                    Teacher
+                                </label>
+                            </div>
                         </div>
-                        </div>
-                        
+
                         <label id="nameLabel">
-                        <h3>Full Name</h3>
+                            <h3>Full Name</h3>
                         </label>
-                        <input type="text" id="fullName" placeholder="Elena Rostova"
-                        size="50" required>
+                        <input type="text" id="fullName" placeholder="Elena Rostova" size="50" required>
 
                         <label id="emailAddressLabel">
-                        <h3>Email Address</h3>
+                            <h3>Email Address</h3>
                         </label>
-                        <input type="email" id="emailAddress"
-                        placeholder="elena.rostova@example.com"
-                        size="50" required>
+                        <input type="email" id="emailAddress" placeholder="elena.rostova@example.com" size="50"
+                            required>
 
 
                         <div id="passwordBox">
                             <div>
-                                <label id="passwordLabel"><h3>Password</h3></label>
-                                 <input type="password" id="newPassword"
-                                 placeholder="Password" required>
+                                <label id="passwordLabel">
+                                    <h3>Password</h3>
+                                </label>
+                                <input type="password" id="newPassword" placeholder="Password" required>
                             </div>
                             <div>
-                                <label id="confirmLabel"><h3>Confirm Password</h3></label>
-                                <input type="password" id="confirmPassword"
-                                 placeholder="Confirm Password" required>
+                                <label id="confirmLabel">
+                                    <h3>Confirm Password</h3>
+                                </label>
+                                <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
                             </div>
                         </div>
 
-                        
 
-                        
+
+
                         <br>
                         <input type="checkbox" id="terms">
                         <label for="terms">I agree to the
@@ -79,7 +80,7 @@
                         <br><br>
 
                         <center>
-                            <button id="createAccount">
+                            <button type="submit" id="createAccount">
                                 Create Account →
                             </button>
                         </center>
@@ -88,7 +89,7 @@
                             <hr id="loginLine">
                             <p id="signupLine">
                                 Already have an account?
-                                <a href="login.html">Sign In</a> 
+                                <a href="log-in.html">Sign In</a>
                             </p>
                         </center>
 
@@ -101,7 +102,5 @@
     </center>
 
 </body>
+
 </html>
-
-
-
