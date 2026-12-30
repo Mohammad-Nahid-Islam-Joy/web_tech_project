@@ -3,13 +3,11 @@
 
 <head>
     <title>EduEnroll - Sign In</title>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../asset/style.css">
 </head>
 
 <body>
-    <script src="../script.js"></script>
-
-    <h3>EduEnroll - Sign In</h3>
+    <script src="../asset/script.js"></script>
 
     <div id="mainBox">
 
@@ -37,24 +35,16 @@
 
     <div id="passwordLine">
         <label>Password</label>
-        <a href=" ">Forgot Password?</a><br>
     </div>
     <input type="password" id="password" placeholder="Enter password" required>
 
-    <br><br>
-
-    <div id="remember">
-        <input type="checkbox">
-        Remember me on this device
-    </div>
-
-    <br><br>
+    <br><br><br>
 
     <button type="submit" id="signIn">Sign In→</button>
     <hr id="loginLine">
     <br>
 
-    <p id="signupLine">Don't have an account? <a href="sign-up.html">Sign Up</a></p>
+    <p id="signupLine">Don't have an account? <a href="sign-up.php">Sign Up</a></p>
 
     </form>
 

@@ -8,7 +8,6 @@
 
 <body>
     <script src="../script.js"></script>
-    <h3>EduEnroll - Sign Up</h3>
 
     <center>
 
@@ -16,6 +15,10 @@
 
             <tr>
                 <td align="center">
+                    <div id="logo"">
+                        <span id=" logoIcon">🎓</span>
+                        <span>EduEnroll</span>
+                    </div>
                     <h2 id="createTitle">Create Account</h2>
                     <p id="getStarted">Get started with EduEnroll</p>
                 </td>
@@ -66,17 +69,6 @@
                             </div>
                         </div>
 
-
-
-
-                        <br>
-                        <input type="checkbox" id="terms">
-                        <label for="terms">I agree to the
-                            <a href="#">Terms of Service</a>
-                            and
-                            <a href="#">Privacy Policy</a>
-                        </label>
-
                         <br><br>
 
                         <center>
@@ -89,7 +81,7 @@
                             <hr id="loginLine">
                             <p id="signupLine">
                                 Already have an account?
-                                <a href="log-in.html">Sign In</a>
+                                <a href="log-in.php">Sign In</a>
                             </p>
                         </center>
 

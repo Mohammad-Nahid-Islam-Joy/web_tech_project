@@ -2,7 +2,7 @@ function signUp() {
 
     alert("Account created successfully!");
 
-    window.location.href = "log-in.html";
+    window.location.href = "log-in.php";
 
     return false;
 }
@@ -25,19 +25,19 @@ function login() {
 
     if (role == "student") {
 
-        window.location.href = "student-dashboard.html";
+        window.location.href = "student-dashboard.php";
 
     }
 
     else if (role == "teacher") {
 
-        window.location.href = "teacher-dashboard.html";
+        window.location.href = "teacher-dashboard.php";
 
     }
 
     else if (role == "admin") {
 
-        window.location.href = "admin-dashboard.html";
+        window.location.href = "admin-dashboard.php";
 
     }
 
