@@ -1,45 +1,58 @@
 function signUp() {
 
-    alert("Account created successfully!");
+    let name = document.getElementById("fullName").value.trim();
+    let email = document.getElementById("emailAddress").value.trim();
+    let password = document.getElementById("newPassword").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
 
-    window.location.href = "log-in.php";
-
-    return false;
-}
-
-function login() {
-
-    let email = document.getElementById("email").value;
-    let password = document.getElementById("password").value;
-
-    let role = document.querySelector(
-        'input[name="role"]:checked'
-    ).value;
-
-    if (email == "" || password == "") {
-
+    if (name === "" || email === "" || password === "" || confirmPassword === "") {
         alert("Please fill out all fields!");
-
         return false;
     }
 
-    if (role == "student") {
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        window.location.href = "student-dashboard.php";
-
+    if (!emailPattern.test(email)) {
+        alert("Please enter a valid email address!");
+        return false;
     }
 
-    else if (role == "teacher") {
-
-        window.location.href = "teacher-dashboard.php";
-
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters!");
+        return false;
     }
 
-    else if (role == "admin") {
-
-        window.location.href = "admin-dashboard.php";
-
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return false;
     }
 
-    return false;
+    return true;
 }
+
+
+function login() {
+
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+
+    if (email === "" || password === "") {
+        alert("Please fill out all fields!");
+        return false;
+    }
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        alert("Please enter a valid email address!");
+        return false;
+    }
+
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters!");
+        return false;
+    }
+
+    return true;
+}
+

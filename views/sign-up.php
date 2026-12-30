@@ -1,13 +1,14 @@
+
 <!DOCTYPE html>
 <html>
 
 <head>
     <title>EduEnroll - Sign Up</title>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="asset/style.css">
 </head>
 
 <body>
-    <script src="../script.js"></script>
+    <script src="asset/script.js"></script>
 
     <center>
 
@@ -15,8 +16,8 @@
 
             <tr>
                 <td align="center">
-                    <div id="logo"">
-                        <span id=" logoIcon">🎓</span>
+                    <div id="logo">
+                        <span id="logoIcon">🎓</span>
                         <span>EduEnroll</span>
                     </div>
                     <h2 id="createTitle">Create Account</h2>
@@ -26,7 +27,8 @@
 
             <tr>
                 <td>
-                    <form id="signupForm" onsubmit="return signUp()">
+                    <form id="signupForm" method="POST"
+                        action="/web_tech_project/index.php?page=signup" onsubmit="return signUp()">
 
                         <div id="roleBox">
                             <h3 id="selectRole">Select Role</h3>
@@ -45,27 +47,29 @@
                         <label id="nameLabel">
                             <h3>Full Name</h3>
                         </label>
-                        <input type="text" id="fullName" placeholder="Elena Rostova" size="50" required>
+                        <input type="text" id="fullName" name="name"
+                            placeholder="Elena Rostova" size="50" required>
 
                         <label id="emailAddressLabel">
                             <h3>Email Address</h3>
                         </label>
-                        <input type="email" id="emailAddress" placeholder="elena.rostova@example.com" size="50"
-                            required>
-
+                        <input type="email" id="emailAddress" name="email"
+                            placeholder="elena.rostova@example.com" size="50" required>
 
                         <div id="passwordBox">
                             <div>
                                 <label id="passwordLabel">
                                     <h3>Password</h3>
                                 </label>
-                                <input type="password" id="newPassword" placeholder="Password" required>
+                                <input type="password" id="newPassword" name="password"
+                                    placeholder="Password" required>
                             </div>
                             <div>
                                 <label id="confirmLabel">
                                     <h3>Confirm Password</h3>
                                 </label>
-                                <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                                <input type="password" id="confirmPassword" name="confirm_password"
+                                    placeholder="Confirm Password" required>
                             </div>
                         </div>
 
@@ -81,7 +85,7 @@
                             <hr id="loginLine">
                             <p id="signupLine">
                                 Already have an account?
-                                <a href="log-in.php">Sign In</a>
+                                <a href="/web_tech_project/index.php?page=login">Sign In</a>
                             </p>
                         </center>
 
