@@ -12,6 +12,7 @@
 </head>
 
 <body>
+    
 
     <!-- MAIN DASHBOARD -->
     <div class="dashboard">
@@ -26,7 +27,9 @@
 
             <div class="user-info">
                 <span>Administrator</span>
-                <button>Logout</button>
+                <a href="index.php?page=logout" class="logout-btn">
+                    Logout
+                </a>
             </div>
 
         </header>
@@ -39,6 +42,12 @@
                 <div>
                     <h2>User Management</h2>
                     <p>Manage registered Student and Teacher accounts.</p>
+
+                    <?php if (!empty($error)): ?>
+                        <p class="error-message">
+                            <?= htmlspecialchars($error) ?>
+                        </p>
+                    <?php endif; ?>
                 </div>
 
                 <a href="#addUserPopup" class="add-main">
@@ -58,57 +67,35 @@
                     <th>Action</th>
                 </tr>
 
+                <?php foreach ($users as $row): ?>
+
                 <tr>
-                    <td>STU-2026-041</td>
-                    <td>Nahid Islam</td>
-                    <td>nahid@email.com</td>
+                    <td><?= htmlspecialchars($row['id']) ?></td>
+
+                    <td><?= htmlspecialchars($row['name']) ?></td>
+
+                    <td><?= htmlspecialchars($row['email']) ?></td>
+
                     <td>
-                        <span class="student-role">Student</span>
+                        <?php if ($row['role'] == 'student'): ?>
+                            <span class="student-role">Student</span>
+                        <?php else: ?>
+                            <span class="teacher-role">Teacher</span>
+                        <?php endif; ?>
                     </td>
+
                     <td>
-                        <a href="#updateUserPopup" class="update">Update</a>
-                        <a href="#removeUserPopup" class="remove">Remove</a>
+                        <a href="#updateUserPopup<?= $row['id'] ?>" class="update">
+                            Update
+                        </a>
+
+                        <a href="#removeUserPopup<?= $row['id'] ?>" class="remove">
+                            Remove
+                        </a>
                     </td>
                 </tr>
 
-                <tr>
-                    <td>TCH-2026-012</td>
-                    <td>Dr. Tariqul Islam</td>
-                    <td>tariqul@email.com</td>
-                    <td>
-                        <span class="teacher-role">Teacher</span>
-                    </td>
-                    <td>
-                        <a href="#updateUserPopup" class="update">Update</a>
-                        <a href="#removeUserPopup" class="remove">Remove</a>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>STU-2026-042</td>
-                    <td>Rahim Ahmed</td>
-                    <td>rahim@email.com</td>
-                    <td>
-                        <span class="student-role">Student</span>
-                    </td>
-                    <td>
-                        <a href="#updateUserPopup" class="update">Update</a>
-                        <a href="#removeUserPopup" class="remove">Remove</a>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>TCH-2026-013</td>
-                    <td>Prof. Nusrat Jahan</td>
-                    <td>nusrat@email.com</td>
-                    <td>
-                        <span class="teacher-role">Teacher</span>
-                    </td>
-                    <td>
-                        <a href="#updateUserPopup" class="update">Update</a>
-                        <a href="#removeUserPopup" class="remove">Remove</a>
-                    </td>
-                </tr>
+                <?php endforeach; ?>
 
             </table>
 
@@ -130,30 +117,71 @@
 
             <hr>
 
-            <form>
+            
+            <form method="POST" action="index.php?page=admin-dashboard">
 
                 <label>Name</label>
-                <input type="text" placeholder="Full name" required>
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Full name"
+                    required
+                >
 
                 <label>Email</label>
-                <input type="email" placeholder="user@university.edu" required>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="user@university.edu"
+                    required
+                >
 
-                <label>Password</label>
-                <input type="password" placeholder="Initial password" required>
+                <div class="password-field">
+
+                    <label for="addUserPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="addUserPassword"
+                        name="password"
+                        placeholder="Initial password"
+                        required
+                    >
+
+                    <label class="show-password">
+                        <input
+                            type="checkbox"
+                            id="showAddPassword"
+                            onchange="toggleAddPassword()"
+                        >
+                        <span>Show Password</span>
+                    </label>
+
+                </div>
 
                 <label>Role</label>
 
-                <select required>
-                    <option value="Student">Student</option>
-                    <option value="Teacher">Teacher</option>
+                <select name="role" required>
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
                 </select>
 
                 <div class="popup-footer">
+
                     <a href="#" class="cancel-btn">Cancel</a>
-                    <button type="submit" class="add-btn">Add User</button>
+
+                    <button
+                        type="submit"
+                        name="add_user"
+                        class="add-btn"
+                    >
+                        Add User
+                    </button>
+
                 </div>
 
             </form>
+
 
         </div>
 
@@ -161,73 +189,135 @@
 
 
     <!-- UPDATE USER POPUP -->
-    <div id="updateUserPopup" class="overlay">
 
-        <div class="form-box">
+    <?php foreach ($users as $row): ?>
 
-            <a href="#" class="close">&times;</a>
+        <div id="updateUserPopup<?= $row['id'] ?>" class="overlay">
 
-            <h2>Update User</h2>
+            <div class="form-box">
 
-            <p>Modify user account details and role.</p>
+                <a href="#" class="close">&times;</a>
 
-            <hr>
+                <h2>Update User</h2>
 
-            <form>
+                <p>Modify user account details and role.</p>
 
-                <label>Name</label>
-                <input type="text" value="Nahid Islam">
+                <hr>
 
-                <label>Email</label>
-                <input type="email" value="nahid@email.com">
+                <form method="POST" action="index.php?page=admin-dashboard">
 
-                <label>Role</label>
+                    <input
+                        type="hidden"
+                        name="id"
+                        value="<?= htmlspecialchars($row['id']) ?>"
+                    >
 
-                <select>
-                    <option value="Student">Student</option>
-                    <option value="Teacher">Teacher</option>
-                </select>
+                    <label>Name</label>
 
-                <div class="popup-footer">
-                    <a href="#" class="cancel-btn">Cancel</a>
-                    <button type="submit" class="add-btn">Save Changes</button>
-                </div>
+                    <input
+                        type="text"
+                        name="name"
+                        value="<?= htmlspecialchars($row['name']) ?>"
+                        required
+                    >
 
-            </form>
+                    <label>Email</label>
 
-        </div>
+                    <input
+                        type="email"
+                        name="email"
+                        value="<?= htmlspecialchars($row['email']) ?>"
+                        required
+                    >
 
-    </div>
+                    <label>Role</label>
 
+                    <select name="role" required>
 
-    <!-- REMOVE USER POPUP -->
-    <div id="removeUserPopup" class="overlay">
+                        <option value="student"
+                            <?= $row['role'] == 'student' ? 'selected' : '' ?>>
+                            Student
+                        </option>
 
-        <div class="remove-box">
+                        <option value="teacher"
+                            <?= $row['role'] == 'teacher' ? 'selected' : '' ?>>
+                            Teacher
+                        </option>
 
-            <h2>Remove User</h2>
+                    </select>
 
-            <p>
-                Are you sure you want to remove
-                <strong>Nahid Islam</strong>?
-                This account and its records will be deleted.
-            </p>
+                    <div class="popup-footer">
 
-            <hr>
+                        <a href="#" class="cancel-btn">Cancel</a>
 
-            <div class="remove-actions">
+                        <button
+                            type="submit"
+                            name="update_user"
+                            class="add-btn"
+                        >
+                            Save Changes
+                        </button>
 
-                <a href="#" class="cancel-btn">Cancel</a>
+                    </div>
 
-                <a href="#" class="confirm-btn">
-                    Confirm Remove
-                </a>
+                </form>
 
             </div>
 
         </div>
 
-    </div>
+    <?php endforeach; ?>
 
+
+    <!-- REMOVE USER POPUP -->
+    <?php foreach ($users as $row): ?>
+
+        <div id="removeUserPopup<?= $row['id'] ?>" class="overlay">
+
+            <div class="remove-box">
+
+                <a href="#" class="close">&times;</a>
+
+                <h2>Remove User</h2>
+
+                <p>
+                    Are you sure you want to remove
+                    <strong><?= htmlspecialchars($row['name']) ?></strong>?
+                    This account and its related enrollment records will be deleted.
+                </p>
+
+                <hr>
+
+                <form method="POST" action="index.php?page=admin-dashboard">
+
+                    <input
+                        type="hidden"
+                        name="id"
+                        value="<?= htmlspecialchars($row['id']) ?>"
+                    >
+
+                    <div class="remove-actions">
+
+                        <a href="#" class="cancel-btn">Cancel</a>
+
+                        <button
+                            type="submit"
+                            name="delete_user"
+                            class="confirm-btn"
+                        >
+                            Confirm Remove
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    <?php endforeach; ?>
+
+    <script src="asset/script.js"></script>
 </body>
 </html>

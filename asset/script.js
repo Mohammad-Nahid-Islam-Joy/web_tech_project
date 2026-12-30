@@ -56,3 +56,32 @@ function login() {
     return true;
 }
 
+
+function toggleAddPassword() {
+
+    const password = document.getElementById("addUserPassword");
+    const checkbox = document.getElementById("showAddPassword");
+
+    if (checkbox.checked) {
+        password.type = "text";
+    } else {
+        password.type = "password";
+    }
+
+}
+
+// SHOW / HIDE PASSWORD
+
+function togglePassword(passwordId) {
+
+    const password = document.getElementById(passwordId);
+
+    if (password.type === "password") {
+        password.type = "text";
+    } else {
+        password.type = "password";
+    }
+
+}
+
+

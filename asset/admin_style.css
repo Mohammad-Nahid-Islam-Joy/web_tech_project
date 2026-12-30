@@ -66,7 +66,7 @@ header {
     padding: 8px 10px;
 }
 
-.user-info button {
+.user-info .logout-btn {
     background: white;
     border: 1px solid #ddd;
 
@@ -74,7 +74,16 @@ header {
     border-radius: 6px;
     margin-left: 12px;
 
+    color: #292a3d;
+    text-decoration: none;
+    font-size: 11px;
+
     cursor: pointer;
+    transition: 0.2s;
+}
+
+.user-info .logout-btn:hover {
+    background: #f0f1fc;
 }
 
 
@@ -313,6 +322,43 @@ td {
     border-color: #4030c7;
 }
 
+/* PASSWORD FIELD */
+
+.password-field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+}
+
+.password-field .show-password {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    width: fit-content;
+    margin-top: 0;
+
+    font-size: 12px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.password-field .show-password input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+
+    margin: 0;
+    padding: 0;
+
+    cursor: pointer;
+    accent-color: #4030c7;
+}
+
+.password-field .show-password span {
+    color: #555;
+}
+
 
 /* POPUP FOOTER */
 
@@ -446,4 +492,14 @@ td {
     .remove-box {
         width: 90%;
     }
+
+    .error-message {
+        color: #d93025;
+        background: #fff0ef;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+
 }

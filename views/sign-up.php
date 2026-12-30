@@ -57,20 +57,35 @@
                             placeholder="elena.rostova@example.com" size="50" required>
 
                         <div id="passwordBox">
+
                             <div>
                                 <label id="passwordLabel">
                                     <h3>Password</h3>
                                 </label>
+
                                 <input type="password" id="newPassword" name="password"
                                     placeholder="Password" required>
+
+                                <label class="show-password">
+                                    <input type="checkbox" onchange="togglePassword('newPassword')">
+                                    <span>Show Password</span>
+                                </label>
                             </div>
+
                             <div>
                                 <label id="confirmLabel">
                                     <h3>Confirm Password</h3>
                                 </label>
+
                                 <input type="password" id="confirmPassword" name="confirm_password"
                                     placeholder="Confirm Password" required>
+
+                                <label class="show-password">
+                                    <input type="checkbox" onchange="togglePassword('confirmPassword')">
+                                    <span>Show Password</span>
+                                </label>
                             </div>
+
                         </div>
 
                         <br><br>

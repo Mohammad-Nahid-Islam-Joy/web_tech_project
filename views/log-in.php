@@ -49,7 +49,14 @@
                 <input type="password" id="password"
                     name="password" placeholder="Enter password" required>
 
-                <br><br><br>
+                <br><br>
+
+                <label class="show-password">
+                    <input type="checkbox" onchange="togglePassword('password')">
+                    <span>Show Password</span>
+                </label>
+
+                <br><br>
 
                 <button type="submit" id="signIn">Sign In→</button>
                 <hr id="loginLine">
