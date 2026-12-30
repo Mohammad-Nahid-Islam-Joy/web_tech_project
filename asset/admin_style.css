@@ -1,0 +1,449 @@
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    padding: 0;
+}
+
+
+/* MAIN DASHBOARD */
+
+.dashboard {
+    width: 100%;
+    min-height: 95vh;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+
+/* HEADER */
+
+header {
+    height: 65px;
+    padding: 0 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #4030bd;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.logo span {
+    background: #4030bd;
+    color: white;
+
+    padding: 6px 8px;
+    border-radius: 7px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+}
+
+.user-info span {
+    background: #f0f1fc;
+    padding: 8px 10px;
+}
+
+.user-info button {
+    background: white;
+    border: 1px solid #ddd;
+
+    padding: 7px 15px;
+    border-radius: 6px;
+    margin-left: 12px;
+
+    cursor: pointer;
+}
+
+
+/* DASHBOARD CONTENT */
+
+main {
+    width: 83%;
+    margin: 28px auto;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.heading h2 {
+    color: #292a3d;
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.heading p {
+    color: #777;
+    font-size: 12px;
+}
+
+
+/* ADD USER BUTTON */
+
+.add-main {
+    background: #4030c7;
+    color: white;
+
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 6px;
+
+    font-size: 12px;
+}
+
+
+/* MAIN TABLE */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.main-table {
+    border: 1px solid #e8e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+th {
+    background: #f0f1fc;
+    color: #292a3d;
+}
+
+th,
+td {
+    padding: 13px;
+    text-align: left;
+
+    border-bottom: 1px solid #eee;
+    font-size: 12px;
+}
+
+td {
+    color: #666;
+}
+
+.main-table tr:last-child td {
+    border-bottom: none;
+}
+
+.main-table th:last-child,
+.main-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.main-table th,
+.main-table td {
+    text-align: center;
+}
+
+
+/* ROLE BADGES */
+
+.student-role,
+.teacher-role {
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.student-role {
+    background: #e9e8ff;
+    color: #4030bd;
+}
+
+.teacher-role {
+    background: #e2f5e9;
+    color: #237744;
+}
+
+
+/* ACTION BUTTONS */
+
+.update {
+    background: #f0f1fc;
+    color: #4030bd;
+
+    padding: 5px 13px;
+    border-radius: 6px;
+
+    text-decoration: none;
+    font-size: 11px;
+    margin-right: 5px;
+}
+
+.remove {
+    background: #b51f28;
+    color: white;
+
+    padding: 5px 13px;
+    border-radius: 6px;
+
+    text-decoration: none;
+    font-size: 11px;
+}
+
+
+/* POPUP OVERLAY */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.overlay:target {
+    display: flex;
+}
+
+
+/* ADD / UPDATE USER FORM */
+
+.form-box {
+    width: 515px;
+    background: white;
+
+    padding: 30px;
+    border-radius: 14px;
+
+    position: relative;
+}
+
+.form-box h2 {
+    color: #292a3d;
+    font-size: 23px;
+}
+
+.form-box p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.form-box hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+
+/* CLOSE ICON */
+
+.close {
+    position: absolute;
+    top: 22px;
+    right: 25px;
+
+    font-size: 25px;
+    color: #555;
+    text-decoration: none;
+}
+
+
+/* FORM FIELDS */
+
+.form-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-box label {
+    color: #292a3d;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.form-box input,
+.form-box select {
+    width: 100%;
+
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+
+    font-size: 13px;
+    outline: none;
+}
+
+.form-box input:focus,
+.form-box select:focus {
+    border-color: #4030c7;
+}
+
+
+/* POPUP FOOTER */
+
+.popup-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    border-top: 1px solid #eee;
+
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.cancel-btn {
+    background: #f0f1fc;
+    color: #333;
+
+    padding: 11px 18px;
+    border-radius: 7px;
+
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.add-btn {
+    background: #4030c7;
+    color: white;
+
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+
+    font-size: 12px;
+    cursor: pointer;
+}
+
+
+/* REMOVE POPUP */
+
+.remove-box {
+    width: 515px;
+    background: white;
+
+    padding: 28px;
+    border-radius: 14px;
+}
+
+.remove-box h2 {
+    color: #292a3d;
+    font-size: 23px;
+}
+
+.remove-box p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.7;
+
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.remove-box strong {
+    color: #292a3d;
+}
+
+.remove-box hr {
+    border: none;
+    border-top: 1px solid #eee;
+}
+
+
+/* REMOVE ACTIONS */
+
+.remove-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.confirm-btn {
+    background: #b51f28;
+    color: white;
+
+    padding: 11px 18px;
+    border-radius: 7px;
+
+    text-decoration: none;
+    font-size: 12px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 12px;
+        height: auto;
+
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    main {
+        width: 95%;
+        overflow-x: auto;
+    }
+
+    .heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .main-table {
+        min-width: 850px;
+    }
+
+    .form-box {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .remove-box {
+        width: 90%;
+    }
+}
