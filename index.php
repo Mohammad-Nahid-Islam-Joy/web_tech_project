@@ -7,6 +7,7 @@ require "models/User.php";
 
 require "controllers/AuthController.php";
 require "controllers/AdminController.php";
+require "controllers/StudentController.php";
 
 $db = new Database();
 $conn = $db->connect();
@@ -14,6 +15,7 @@ $conn = $db->connect();
 $user = new User($conn);
 $auth = new AuthController($user);
 $admin = new AdminController($user);
+$student = new StudentController($conn);
 
 $page = $_GET["page"] ?? "login";
 
@@ -28,7 +30,20 @@ switch ($page) {
         break;
 
     case "student-dashboard":
-        $auth->studentDashboard();
+
+        if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+            if (isset($_POST["enroll"])) {
+                $student->enroll();
+
+            } elseif (isset($_POST["remove"])) {
+                $student->remove();
+            }
+
+        } else {
+            $student->dashboard();
+        }
+
         break;
 
     case "teacher-dashboard":

@@ -134,6 +134,7 @@ class AuthController
 
     public function studentDashboard()
     {
+        // CHECK STUDENT AUTHENTICATION
         if (
             !isset($_SESSION["user_id"]) ||
             $_SESSION["role"] != "student"
@@ -141,6 +142,43 @@ class AuthController
             header("Location: index.php?page=login");
             exit;
         }
+
+        $student_id = $_SESSION["user_id"];
+
+        // ENROLL IN COURSE
+        if (isset($_POST["enroll"])) {
+
+            $course_id = (int)($_POST["course_id"] ?? 0);
+
+            if ($course_id > 0) {
+                $this->user->enrollCourse($student_id, $course_id);
+            }
+
+            header("Location: index.php?page=student-dashboard");
+            exit;
+        }
+
+        // REMOVE COURSE
+        if (isset($_POST["remove"])) {
+
+            $course_id = (int)($_POST["course_id"] ?? 0);
+
+            if ($course_id > 0) {
+                $this->user->removeCourse($student_id, $course_id);
+            }
+
+            header("Location: index.php?page=student-dashboard");
+            exit;
+        }
+
+        // FETCH STUDENT INFORMATION
+        $student = $this->user->getUserById($student_id);
+
+        // FETCH ENROLLED COURSES
+        $enrolled_courses = $this->user->getEnrolledCourses($student_id);
+
+        // FETCH AVAILABLE COURSES
+        $available_courses = $this->user->getAvailableCourses($student_id);
 
         require "views/student-dashboard.php";
     }
