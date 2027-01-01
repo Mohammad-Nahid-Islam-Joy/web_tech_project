@@ -107,6 +107,7 @@ main {
 }
 
 
+
 /* ADD COURSE BUTTON */
 
 .add-main {
@@ -189,6 +190,25 @@ td {
     text-align: right;
 }
 
+/* SAVE BUTTON */
+
+button.update-btn {
+    background-color: #4030c7;
+    color: white;
+
+    padding: 5px 13px;
+
+    border: none;
+    border-radius: 6px;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+button.update-btn:hover {
+    background-color: #3324a8;
+}
 
 /* REMOVE BUTTON */
 

@@ -1,3 +1,12 @@
+<?php if (isset($_SESSION["success"])): ?>
+
+    <script>
+        alert("<?= htmlspecialchars($_SESSION["success"], ENT_QUOTES) ?>");
+    </script>
+
+    <?php unset($_SESSION["success"]); ?>
+
+<?php endif; ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -27,9 +36,20 @@
             </div>
 
             <div class="user-info">
-                <span>Dr. Tariqul Islam</span>
-                <span>TCH-104</span>
-                <button>Logout</button>
+
+                <span>
+                    <?= htmlspecialchars($teacher["name"]) ?>
+                </span>
+
+                <span>
+                    Teacher ID: <?= htmlspecialchars($teacher["id"]) ?>
+                </span>
+
+                <form action="index.php" method="GET">
+                    <input type="hidden" name="page" value="logout">
+                    <button type="submit">Logout</button>
+                </form>
+
             </div>
 
         </header>
@@ -52,6 +72,7 @@
             </div>
 
 
+        
             <!-- COURSE TABLE -->
 
             <table class="main-table">
@@ -63,66 +84,92 @@
                     <th>Action</th>
                 </tr>
 
-                <tr>
-                    <td>CSE-301</td>
+                <?php if ($teacher_courses->num_rows > 0): ?>
 
-                    <td>
-                        <input type="text" value="Web Technologies">
-                    </td>
+                    <?php while ($course = $teacher_courses->fetch_assoc()): ?>
 
-                    <td>42</td>
+                        
+                        <tr>
 
-                    <td>
-                        <a href="#removePopup" class="remove">
-                            Remove
-                        </a>
-                    </td>
-                </tr>
+                            <td>
+                                <?= htmlspecialchars($course["id"]) ?>
+                            </td>
 
-                <tr>
-                    <td>CSE-402</td>
+                            <td>
+                                <form
+                                    id="updateCourse<?= $course["id"] ?>"
+                                    action="index.php?page=teacher-dashboard"
+                                    method="POST"
+                                >
 
-                    <td>
-                        <input type="text" value="Software Engineering">
-                    </td>
+                                    <input
+                                        type="hidden"
+                                        name="course_id"
+                                        value="<?= $course["id"] ?>"
+                                    >
 
-                    <td>36</td>
+                                    <input
+                                        type="text"
+                                        name="course_name"
+                                        value="<?= htmlspecialchars($course["course_name"]) ?>"
+                                        required
+                                    >
 
-                    <td>
-                        <a href="#removePopup" class="remove">
-                            Remove
-                        </a>
-                    </td>
-                </tr>
+                                </form>
+                            </td>
 
-                <tr>
-                    <td>CSE-420</td>
+                            <td>
+                                <?= htmlspecialchars($course["total_students"]) ?>
+                            </td>
 
-                    <td>
-                        <input type="text" value="Compiler Design">
-                    </td>
+                            <td>
+                                <button
+                                    type="submit"
+                                    form="updateCourse<?= $course["id"] ?>"
+                                    name="update_course"
+                                    class="update-btn"
+                                >
+                                    Save
+                                </button>
 
-                    <td>28</td>
+                                <a
+                                    href="#removePopup"
+                                    class="remove"
+                                    data-course-id="<?= $course["id"] ?>"
+                                    data-course-name="<?= htmlspecialchars($course["course_name"], ENT_QUOTES) ?>"
+                                >
+                                    Remove
+                                </a>
+                            </td>
 
-                    <td>
-                        <a href="#removePopup" class="remove">
-                            Remove
-                        </a>
-                    </td>
-                </tr>
+                        </tr>
+
+
+                    <?php endwhile; ?>
+
+                <?php else: ?>
+
+                    <tr>
+                        <td colspan="4">
+                            No courses have been added yet.
+                        </td>
+                    </tr>
+
+                <?php endif; ?>
 
             </table>
+
 
         </main>
 
     </div>
 
-
+    
     <!-- ADD COURSE OVERLAY -->
 
     <div id="addPopup" class="overlay">
 
-        <div class="add-box">
+        <form action="index.php?page=teacher-dashboard" method="POST" class="add-box">
 
             <a href="#" class="close">&times;</a>
 
@@ -139,7 +186,9 @@
                 <input
                     type="text"
                     id="courseName"
+                    name="course_name"
                     placeholder="e.g. Operating Systems"
+                    required
                 >
 
             </div>
@@ -150,17 +199,16 @@
                     Cancel
                 </a>
 
-                <a href="#" class="add-btn">
+                <button type="submit" name="add_course" class="add-btn">
                     Add Course
-                </a>
+                </button>
 
             </div>
 
-        </div>
+        </form>
 
     </div>
-
-
+    
     <!-- REMOVE COURSE OVERLAY -->
 
     <div id="removePopup" class="overlay">
@@ -170,7 +218,8 @@
             <h2>Remove Course</h2>
 
             <p>
-                Are you sure you want to remove this course?
+                Are you sure you want to remove
+                <strong id="removeCourseName"></strong>?
                 This action cannot be undone.
             </p>
 
@@ -182,15 +231,48 @@
                     Cancel
                 </a>
 
-                <a href="#" class="confirm-btn">
-                    Confirm Remove
-                </a>
+                <form action="index.php?page=teacher-dashboard" method="POST">
+
+                    <input
+                        type="hidden"
+                        name="course_id"
+                        id="removeCourseId"
+                    >
+
+                    <button type="submit" name="remove_course" class="confirm-btn">
+                        Confirm Remove
+                    </button>
+
+                </form>
 
             </div>
 
         </div>
 
     </div>
+
+    <script>
+
+        const removeButtons = document.querySelectorAll(".remove");
+
+        const removeCourseId = document.getElementById("removeCourseId");
+
+        const removeCourseName = document.getElementById("removeCourseName");
+
+        removeButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                removeCourseId.value = this.dataset.courseId;
+
+                removeCourseName.textContent = this.dataset.courseName;
+
+            });
+
+        });
+
+    </script>
+
 
 </body>
 
