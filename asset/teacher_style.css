@@ -1,0 +1,476 @@
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #242429;
+}
+
+
+/* MAIN DASHBOARD */
+
+.dashboard {
+    width: 100%;
+    min-height: 95vh;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+
+/* HEADER */
+
+header {
+    height: 65px;
+    padding: 0 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #4030bd;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.logo span {
+    background: #4030bd;
+    color: white;
+
+    padding: 6px 8px;
+    border-radius: 7px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+}
+
+.user-info span {
+    background: #f0f1fc;
+    padding: 8px 10px;
+}
+
+.user-info button {
+    background: white;
+    border: 1px solid #ddd;
+
+    padding: 7px 15px;
+    border-radius: 6px;
+
+    margin-left: 12px;
+    cursor: pointer;
+}
+
+
+/* DASHBOARD CONTENT */
+
+main {
+    width: 83%;
+    margin: 28px auto;
+}
+
+
+/* DASHBOARD HEADING */
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.heading h2 {
+    color: #292a3d;
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.heading p {
+    color: #777;
+    font-size: 12px;
+}
+
+
+
+/* ADD COURSE BUTTON */
+
+.add-main {
+    background: #4030c7;
+    color: white;
+
+    padding: 10px 18px;
+
+    text-decoration: none;
+    border-radius: 6px;
+
+    font-size: 12px;
+}
+
+
+/* MAIN TABLE */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.main-table {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #f0f1fc;
+    color: #292a3d;
+}
+
+th,
+td {
+    padding: 13px;
+    text-align: left;
+
+    border-bottom: 1px solid #eee;
+
+    font-size: 12px;
+}
+
+td {
+    color: #666;
+}
+
+.main-table tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* COURSE NAME INPUT */
+
+.main-table td input {
+    width: 100%;
+
+    padding: 7px 9px;
+
+    border: 1px solid #ddd;
+    border-radius: 6px;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+
+    color: #666;
+    background: white;
+}
+
+.main-table td input:focus {
+    outline: none;
+    border-color: #4030c7;
+}
+
+
+/* TABLE ACTION */
+
+.main-table th:last-child,
+.main-table td:last-child {
+    text-align: right;
+}
+
+/* SAVE BUTTON */
+
+button.update-btn {
+    background-color: #4030c7;
+    color: white;
+
+    padding: 5px 13px;
+
+    border: none;
+    border-radius: 6px;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+button.update-btn:hover {
+    background-color: #3324a8;
+}
+
+/* REMOVE BUTTON */
+
+.remove {
+    background: #b51f28;
+    color: white;
+
+    padding: 5px 13px;
+
+    border-radius: 6px;
+    text-decoration: none;
+
+    font-size: 11px;
+}
+
+
+/* OVERLAY BACKGROUND */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+
+/* OPEN OVERLAY */
+
+.overlay:target {
+    display: flex;
+}
+
+
+/* ADD COURSE POPUP */
+
+.add-box {
+    width: 600px;
+
+    background: white;
+    padding: 30px;
+
+    border-radius: 14px;
+    position: relative;
+}
+
+.add-box h2 {
+    color: #292a3d;
+    font-size: 23px;
+}
+
+.add-box p {
+    color: #777;
+    font-size: 14px;
+
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.add-box hr {
+    border: none;
+    border-top: 1px solid #eee;
+
+    margin-bottom: 25px;
+}
+
+
+/* CLOSE ICON */
+
+.close {
+    position: absolute;
+
+    top: 22px;
+    right: 25px;
+
+    font-size: 25px;
+    color: #555;
+
+    text-decoration: none;
+}
+
+
+/* COURSE FORM */
+
+.course-form label {
+    display: block;
+
+    color: #292a3d;
+    font-size: 13px;
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.course-form input {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ddd;
+    border-radius: 7px;
+
+    font-size: 13px;
+}
+
+.course-form input:focus {
+    outline: none;
+    border-color: #4030c7;
+}
+
+
+/* POPUP FOOTER */
+
+.popup-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    border-top: 1px solid #eee;
+
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+
+/* POPUP BUTTONS */
+
+.close-btn {
+    background: #f0f1fc;
+    color: #333;
+
+    padding: 12px 20px;
+
+    border-radius: 7px;
+    text-decoration: none;
+
+    font-size: 13px;
+}
+
+.add-btn {
+    background: #4030c7;
+    color: white;
+
+    padding: 12px 20px;
+
+    border-radius: 7px;
+    text-decoration: none;
+
+    font-size: 13px;
+}
+
+
+/* REMOVE COURSE POPUP */
+
+.remove-box {
+    width: 515px;
+
+    background: white;
+    padding: 28px;
+
+    border-radius: 14px;
+}
+
+.remove-box h2 {
+    color: #292a3d;
+    font-size: 23px;
+}
+
+.remove-box p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.7;
+
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.remove-box hr {
+    border: none;
+    border-top: 1px solid #eee;
+}
+
+
+/* REMOVE ACTION BUTTONS */
+
+.remove-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.cancel-btn {
+    background: #f0f1fc;
+    color: #333;
+
+    padding: 12px 18px;
+
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.confirm-btn {
+    background: #b51f28;
+    color: white;
+
+    padding: 12px 18px;
+
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 12px;
+        height: auto;
+
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    main {
+        width: 95%;
+        overflow-x: auto;
+    }
+
+    .heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .main-table {
+        min-width: 650px;
+    }
+
+    .add-box {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .remove-box {
+        width: 90%;
+    }
+
+}
